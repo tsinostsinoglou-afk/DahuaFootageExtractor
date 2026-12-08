@@ -1,0 +1,16 @@
+C:\Coding\Footage_Extraction_Automated\c++version\src\main.cpp;C:\Coding\Footage_Extraction_Automated\c++version\build\DahuaFootageExtractor.dir\Release\main.obj
+C:\Coding\Footage_Extraction_Automated\c++version\src\config.cpp;C:\Coding\Footage_Extraction_Automated\c++version\build\DahuaFootageExtractor.dir\Release\config.obj
+C:\Coding\Footage_Extraction_Automated\c++version\src\http_client.cpp;C:\Coding\Footage_Extraction_Automated\c++version\build\DahuaFootageExtractor.dir\Release\http_client.obj
+C:\Coding\Footage_Extraction_Automated\c++version\src\dahua.cpp;C:\Coding\Footage_Extraction_Automated\c++version\build\DahuaFootageExtractor.dir\Release\dahua.obj
+C:\Coding\Footage_Extraction_Automated\c++version\src\process_util.cpp;C:\Coding\Footage_Extraction_Automated\c++version\build\DahuaFootageExtractor.dir\Release\process_util.obj
+C:\Coding\Footage_Extraction_Automated\c++version\src\video.cpp;C:\Coding\Footage_Extraction_Automated\c++version\build\DahuaFootageExtractor.dir\Release\video.obj
+C:\Coding\Footage_Extraction_Automated\c++version\src\jobs.cpp;C:\Coding\Footage_Extraction_Automated\c++version\build\DahuaFootageExtractor.dir\Release\jobs.obj
+C:\Coding\Footage_Extraction_Automated\c++version\src\live.cpp;C:\Coding\Footage_Extraction_Automated\c++version\build\DahuaFootageExtractor.dir\Release\live.obj
+C:\Coding\Footage_Extraction_Automated\c++version\src\texture.cpp;C:\Coding\Footage_Extraction_Automated\c++version\build\DahuaFootageExtractor.dir\Release\texture.obj
+C:\Coding\Footage_Extraction_Automated\c++version\src\ui.cpp;C:\Coding\Footage_Extraction_Automated\c++version\build\DahuaFootageExtractor.dir\Release\ui.obj
+C:\Coding\Footage_Extraction_Automated\c++version\build\_deps\imgui-src\imgui.cpp;C:\Coding\Footage_Extraction_Automated\c++version\build\DahuaFootageExtractor.dir\Release\imgui.obj
+C:\Coding\Footage_Extraction_Automated\c++version\build\_deps\imgui-src\imgui_draw.cpp;C:\Coding\Footage_Extraction_Automated\c++version\build\DahuaFootageExtractor.dir\Release\imgui_draw.obj
+C:\Coding\Footage_Extraction_Automated\c++version\build\_deps\imgui-src\imgui_tables.cpp;C:\Coding\Footage_Extraction_Automated\c++version\build\DahuaFootageExtractor.dir\Release\imgui_tables.obj
+C:\Coding\Footage_Extraction_Automated\c++version\build\_deps\imgui-src\imgui_widgets.cpp;C:\Coding\Footage_Extraction_Automated\c++version\build\DahuaFootageExtractor.dir\Release\imgui_widgets.obj
+C:\Coding\Footage_Extraction_Automated\c++version\build\_deps\imgui-src\backends\imgui_impl_win32.cpp;C:\Coding\Footage_Extraction_Automated\c++version\build\DahuaFootageExtractor.dir\Release\imgui_impl_win32.obj
+C:\Coding\Footage_Extraction_Automated\c++version\build\_deps\imgui-src\backends\imgui_impl_dx11.cpp;C:\Coding\Footage_Extraction_Automated\c++version\build\DahuaFootageExtractor.dir\Release\imgui_impl_dx11.obj

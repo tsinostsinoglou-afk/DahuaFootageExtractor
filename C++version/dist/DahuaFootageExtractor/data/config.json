@@ -1,0 +1,10 @@
+{
+  "nvrs": [],
+  "settings": {
+    "exports_dir": "C:\\Coding\\Footage_Extraction_Automated\\c++version\\dist\\DahuaFootageExtractor\\exports",
+    "hide_inactive": false,
+    "max_concurrent_jobs": 2,
+    "request_timeout": 12,
+    "snapshot_workers": 4
+  }
+}

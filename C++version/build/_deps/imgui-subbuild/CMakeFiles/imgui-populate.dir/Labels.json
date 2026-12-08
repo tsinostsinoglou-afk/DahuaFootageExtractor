@@ -1,0 +1,46 @@
+{
+	"sources" : 
+	[
+		{
+			"file" : "C:/Coding/Footage_Extraction_Automated/c++version/build/_deps/imgui-subbuild/CMakeFiles/imgui-populate"
+		},
+		{
+			"file" : "C:/Coding/Footage_Extraction_Automated/c++version/build/_deps/imgui-subbuild/CMakeFiles/355a686f921e99b61574c75a909b8d54/imgui-populate.rule"
+		},
+		{
+			"file" : "C:/Coding/Footage_Extraction_Automated/c++version/build/_deps/imgui-subbuild/CMakeFiles/6b7a96c103ac18815eadc4d369fe0d21/imgui-populate-complete.rule"
+		},
+		{
+			"file" : "C:/Coding/Footage_Extraction_Automated/c++version/build/_deps/imgui-subbuild/CMakeFiles/1b323156eaf684d8173fde3362430850/imgui-populate-build.rule"
+		},
+		{
+			"file" : "C:/Coding/Footage_Extraction_Automated/c++version/build/_deps/imgui-subbuild/CMakeFiles/1b323156eaf684d8173fde3362430850/imgui-populate-configure.rule"
+		},
+		{
+			"file" : "C:/Coding/Footage_Extraction_Automated/c++version/build/_deps/imgui-subbuild/CMakeFiles/1b323156eaf684d8173fde3362430850/imgui-populate-download.rule"
+		},
+		{
+			"file" : "C:/Coding/Footage_Extraction_Automated/c++version/build/_deps/imgui-subbuild/CMakeFiles/1b323156eaf684d8173fde3362430850/imgui-populate-install.rule"
+		},
+		{
+			"file" : "C:/Coding/Footage_Extraction_Automated/c++version/build/_deps/imgui-subbuild/CMakeFiles/1b323156eaf684d8173fde3362430850/imgui-populate-mkdir.rule"
+		},
+		{
+			"file" : "C:/Coding/Footage_Extraction_Automated/c++version/build/_deps/imgui-subbuild/CMakeFiles/1b323156eaf684d8173fde3362430850/imgui-populate-patch.rule"
+		},
+		{
+			"file" : "C:/Coding/Footage_Extraction_Automated/c++version/build/_deps/imgui-subbuild/CMakeFiles/1b323156eaf684d8173fde3362430850/imgui-populate-test.rule"
+		},
+		{
+			"file" : "C:/Coding/Footage_Extraction_Automated/c++version/build/_deps/imgui-subbuild/CMakeFiles/1b323156eaf684d8173fde3362430850/imgui-populate-update.rule"
+		}
+	],
+	"target" : 
+	{
+		"labels" : 
+		[
+			"imgui-populate"
+		],
+		"name" : "imgui-populate"
+	}
+}

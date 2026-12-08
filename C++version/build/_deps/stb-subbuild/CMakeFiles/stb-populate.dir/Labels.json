@@ -1,0 +1,46 @@
+{
+	"sources" : 
+	[
+		{
+			"file" : "C:/Coding/Footage_Extraction_Automated/c++version/build/_deps/stb-subbuild/CMakeFiles/stb-populate"
+		},
+		{
+			"file" : "C:/Coding/Footage_Extraction_Automated/c++version/build/_deps/stb-subbuild/CMakeFiles/7527a61cb6bd44c17b43ae3bc417d272/stb-populate.rule"
+		},
+		{
+			"file" : "C:/Coding/Footage_Extraction_Automated/c++version/build/_deps/stb-subbuild/CMakeFiles/ad02bf7f3a1e71fe705d531945238ba7/stb-populate-complete.rule"
+		},
+		{
+			"file" : "C:/Coding/Footage_Extraction_Automated/c++version/build/_deps/stb-subbuild/CMakeFiles/38380facc2a094cbb76b86c25d60db95/stb-populate-build.rule"
+		},
+		{
+			"file" : "C:/Coding/Footage_Extraction_Automated/c++version/build/_deps/stb-subbuild/CMakeFiles/38380facc2a094cbb76b86c25d60db95/stb-populate-configure.rule"
+		},
+		{
+			"file" : "C:/Coding/Footage_Extraction_Automated/c++version/build/_deps/stb-subbuild/CMakeFiles/38380facc2a094cbb76b86c25d60db95/stb-populate-download.rule"
+		},
+		{
+			"file" : "C:/Coding/Footage_Extraction_Automated/c++version/build/_deps/stb-subbuild/CMakeFiles/38380facc2a094cbb76b86c25d60db95/stb-populate-install.rule"
+		},
+		{
+			"file" : "C:/Coding/Footage_Extraction_Automated/c++version/build/_deps/stb-subbuild/CMakeFiles/38380facc2a094cbb76b86c25d60db95/stb-populate-mkdir.rule"
+		},
+		{
+			"file" : "C:/Coding/Footage_Extraction_Automated/c++version/build/_deps/stb-subbuild/CMakeFiles/38380facc2a094cbb76b86c25d60db95/stb-populate-patch.rule"
+		},
+		{
+			"file" : "C:/Coding/Footage_Extraction_Automated/c++version/build/_deps/stb-subbuild/CMakeFiles/38380facc2a094cbb76b86c25d60db95/stb-populate-test.rule"
+		},
+		{
+			"file" : "C:/Coding/Footage_Extraction_Automated/c++version/build/_deps/stb-subbuild/CMakeFiles/38380facc2a094cbb76b86c25d60db95/stb-populate-update.rule"
+		}
+	],
+	"target" : 
+	{
+		"labels" : 
+		[
+			"stb-populate"
+		],
+		"name" : "stb-populate"
+	}
+}

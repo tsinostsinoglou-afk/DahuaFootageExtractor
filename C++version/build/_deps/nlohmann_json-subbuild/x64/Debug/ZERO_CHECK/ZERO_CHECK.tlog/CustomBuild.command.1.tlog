@@ -1,0 +1,10 @@
+^C:\CODING\FOOTAGE_EXTRACTION_AUTOMATED\C++VERSION\BUILD\_DEPS\NLOHMANN_JSON-SUBBUILD\CMAKEFILES\508CF0EEFED81C931461E6C1CDF3B458\GENERATE.STAMP.RULE
+setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SC:/Coding/Footage_Extraction_Automated/c++version/build/_deps/nlohmann_json-subbuild -BC:/Coding/Footage_Extraction_Automated/c++version/build/_deps/nlohmann_json-subbuild --check-stamp-list CMakeFiles/generate.stamp.list --vs-solution-file C:/Coding/Footage_Extraction_Automated/c++version/build/_deps/nlohmann_json-subbuild/nlohmann_json-populate.sln
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd

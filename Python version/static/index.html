@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dahua NVR Footage Extractor</title>
+  <link rel="stylesheet" href="/static/styles.css?v=4" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>Dahua Footage Extractor</span>
+      </div>
+      <div id="nvrTabs" class="nvr-tabs"></div>
+    </div>
+    <div class="topbar-right">
+      <span id="ffmpegBadge" class="status-pill">Checking FFmpeg...</span>
+      <button id="btnOpenExports" class="btn btn-secondary" title="Open exports folder in Explorer">
+        Open Exports
+      </button>
+      <button id="btnManageNvrs" class="btn btn-primary">
+        NVRs &amp; Settings
+      </button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- Left Column: Camera Visual Picker -->
+    <section class="panel camera-panel">
+      <div class="camera-toolbar">
+        <div class="search-wrap">
+          <input id="camSearch" type="text" placeholder="Search camera name or channel #..." autocomplete="off" />
+        </div>
+        <div class="toolbar-actions">
+          <button type="button" id="btnToggleInactive" class="btn btn-secondary btn-sm btn-toggle" title="Hide offline or unused camera channels without active snapshots">
+            Hide Inactive
+          </button>
+          <button type="button" id="btnSyncNames" class="btn btn-secondary btn-sm" title="Fetch camera names from selected NVR">
+            Sync Names
+          </button>
+          <button type="button" id="btnRefreshSnaps" class="btn btn-secondary btn-sm" title="Capture fresh still images from cameras">
+            Refresh Snapshots
+          </button>
+        </div>
+      </div>
+
+      <div id="snapProgressBar" class="snap-progress hidden">
+        <div class="snap-progress-top">
+          <span id="snapProgressText">Refreshing snapshots...</span>
+          <span id="snapProgressCounts">0 / 0</span>
+        </div>
+        <div class="progress-track">
+          <div id="snapProgressFill" class="progress-fill" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <div id="cameraGrid" class="camera-grid"></div>
+    </section>
+
+    <!-- Right Column: Extraction Console -->
+    <aside class="panel extractor-panel">
+      <div id="noCamSelected" class="empty-select">
+        <div class="empty-icon">📷</div>
+        <h3>Select a Camera</h3>
+        <p>Click any camera card to preview &amp; extract MP4 footage, or <strong>double-click</strong> a camera to watch its live feed.</p>
+      </div>
+
+      <div id="extractorFormWrap" class="hidden">
+        <div class="preview-card">
+          <div id="previewMedia" class="preview-media clickable" title="Double-click to open Live Feed">
+            <img id="previewImg" alt="Camera preview" class="hidden" />
+            <div id="previewPlaceholder" class="preview-placeholder">No snapshot cached yet — click Live Refresh</div>
+            <div class="preview-overlay">
+              <span id="previewBadge" class="cam-badge">CH 01</span>
+              <span id="previewNvrBadge" class="nvr-mini-badge">NVR</span>
+            </div>
+          </div>
+          <div class="preview-footer">
+            <div class="preview-title-wrap">
+              <strong id="previewName">Camera 1</strong>
+              <span id="previewMeta" class="muted">Not refreshed yet</span>
+            </div>
+            <div class="preview-actions">
+              <label class="toggle-inline compact" title="Refresh live snapshot every 3 seconds">
+                <input id="autoLiveToggle" type="checkbox" />
+                <span>Live 3s</span>
+              </label>
+              <button type="button" id="btnLiveRefresh" class="btn btn-secondary btn-sm">Refresh</button>
+              <button type="button" id="btnOpenLive" class="btn btn-primary btn-sm" title="Open Live Feed window">Live View</button>
+            </div>
+          </div>
+        </div>
+
+        <form id="extractForm" class="form-stack">
+          <div class="section-label-row">
+            <span class="section-label">Time Window</span>
+            <div class="chip-group">
+              <button type="button" class="chip" data-preset="15m">Last 15m</button>
+              <button type="button" class="chip" data-preset="30m">Last 30m</button>
+              <button type="button" class="chip" data-preset="60m">Last 1h</button>
+            </div>
+          </div>
+
+          <div class="time-grid">
+            <label class="field">
+              <span>Start Date</span>
+              <input id="startDate" type="date" required />
+            </label>
+            <label class="field">
+              <span>Start Time</span>
+              <input id="startTime" type="time" step="1" required />
+            </label>
+            <label class="field">
+              <span>End Date</span>
+              <input id="endDate" type="date" required />
+            </label>
+            <label class="field">
+              <span>End Time</span>
+              <input id="endTime" type="time" step="1" required />
+            </label>
+          </div>
+
+          <div class="duration-row">
+            <span id="durationDisplay" class="duration-badge">Duration: --</span>
+            <button type="button" id="btnCheckRecordings" class="btn btn-ghost btn-sm">
+              Check NVR Recordings
+            </button>
+          </div>
+          <div id="recordingsCheckResult" class="info-banner hidden"></div>
+
+          <div class="section-label-row">
+            <span class="section-label">Output MP4 Mode</span>
+          </div>
+
+          <div class="mode-tabs" role="tablist">
+            <button type="button" class="mode-tab active" data-mode="remux">
+              <strong>Fast Lossless</strong>
+              <span>Instant remux</span>
+            </button>
+            <button type="button" class="mode-tab" data-mode="quality">
+              <strong>Quality (CRF)</strong>
+              <span>Adjustable size</span>
+            </button>
+            <button type="button" class="mode-tab" data-mode="target_size">
+              <strong>Target Size</strong>
+              <span>Exact max MB</span>
+            </button>
+          </div>
+
+          <!-- Quality Controls -->
+          <div id="qualityControls" class="sub-box hidden">
+            <div class="slider-header">
+              <span>Compression Quality (CRF <strong id="crfValue">24</strong>)</span>
+              <span id="crfLabel" class="muted">Balanced</span>
+            </div>
+            <input id="crfSlider" type="range" min="18" max="34" value="24" />
+            <div class="slider-ticks">
+              <span>18 High</span>
+              <span>24 Balanced</span>
+              <span>28 Compact</span>
+              <span>34 Small</span>
+            </div>
+          </div>
+
+          <!-- Target Size Controls -->
+          <div id="targetSizeControls" class="sub-box hidden">
+            <div class="field-row">
+              <label class="field grow">
+                <span>Max Output File Size (MB)</span>
+                <input id="targetMb" type="number" min="1" max="4000" step="1" value="25" />
+              </label>
+              <div class="chip-group align-end">
+                <button type="button" class="chip size-chip" data-mb="10">10 MB</button>
+                <button type="button" class="chip size-chip" data-mb="25">25 MB</button>
+                <button type="button" class="chip size-chip" data-mb="50">50 MB</button>
+                <button type="button" class="chip size-chip" data-mb="100">100 MB</button>
+              </div>
+            </div>
+            <div id="bitrateEstimate" class="hint-text">Estimated video bitrate: --</div>
+          </div>
+
+          <!-- Encode options (shown for quality & target_size) -->
+          <div id="encodeExtras" class="grid-3 hidden">
+            <label class="field">
+              <span>Resolution</span>
+              <select id="maxHeight">
+                <option value="">Original</option>
+                <option value="1080">Max 1080p</option>
+                <option value="720">Max 720p</option>
+                <option value="480">Max 480p</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Frame Rate</span>
+              <select id="maxFps">
+                <option value="">Original</option>
+                <option value="15">15 fps</option>
+                <option value="10">10 fps</option>
+                <option value="5">5 fps</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Codec</span>
+              <select id="videoCodec">
+                <option value="h264">H.264 (Universal)</option>
+                <option value="h265">H.265 (Smaller)</option>
+              </select>
+            </label>
+          </div>
+
+          <details class="advanced-box">
+            <summary>Stream, Audio &amp; Advanced Options</summary>
+            <div class="grid-2" style="margin-top: 10px;">
+              <label class="field">
+                <span>NVR Stream</span>
+                <select id="streamSubtype">
+                  <option value="0">Main Stream (HD)</option>
+                  <option value="1">Sub Stream (Low-res)</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Download Protocol</span>
+                <select id="downloadMethod">
+                  <option value="">Use NVR Default</option>
+                  <option value="auto">Auto (HTTP → RTSP)</option>
+                  <option value="http_loadfile">HTTP loadfile.cgi</option>
+                  <option value="http_mediafind">HTTP mediaFileFind</option>
+                  <option value="rtsp">RTSP Playback</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Encode Speed</span>
+                <select id="encodePreset">
+                  <option value="veryfast">Very Fast</option>
+                  <option value="fast">Fast</option>
+                  <option value="medium">Medium (Better compression)</option>
+                  <option value="ultrafast">Ultra Fast</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Audio</span>
+                <select id="includeAudio">
+                  <option value="true">Keep Audio (AAC)</option>
+                  <option value="false">Strip Audio</option>
+                </select>
+              </label>
+            </div>
+            <label class="field" style="margin-top: 10px;">
+              <span>Custom Output Filename (optional)</span>
+              <input id="customFilename" type="text" placeholder="Auto-generated from camera &amp; timestamps" />
+            </label>
+          </details>
+
+          <button type="submit" id="btnExtract" class="btn btn-primary btn-lg">
+            Extract &amp; Convert to MP4
+          </button>
+        </form>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Bottom Export Queue Panel -->
+  <section class="panel jobs-panel">
+    <div class="jobs-header">
+      <div class="jobs-title">
+        <h2>Export Queue &amp; History</h2>
+        <span id="jobsCountBadge" class="count-pill">0</span>
+      </div>
+      <span id="exportsPathHint" class="muted"></span>
+    </div>
+    <div id="jobsList" class="jobs-list"></div>
+  </section>
+
+  <!-- NVR & Settings Modal -->
+  <div id="settingsModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>NVR Servers &amp; App Settings</h2>
+        <button id="btnCloseModal" class="icon-btn" title="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-grid">
+          <!-- Existing NVRs -->
+          <div>
+            <div class="section-label-row">
+              <span class="section-label">Configured Dahua NVRs</span>
+              <div class="chip-group">
+                <button type="button" class="chip" id="btnQuick32">+ 32-CH Template</button>
+                <button type="button" class="chip" id="btnQuick64">+ 64-CH Template</button>
+              </div>
+            </div>
+            <div id="nvrList" class="nvr-list"></div>
+
+            <div class="divider"></div>
+            <span class="section-label">Global Settings</span>
+            <form id="globalSettingsForm" class="form-stack" style="margin-top: 10px;">
+              <label class="field">
+                <span>Output Exports Folder</span>
+                <input id="setExportsDir" type="text" required />
+              </label>
+              <div class="grid-2">
+                <label class="field">
+                  <span>Max Concurrent Exports</span>
+                  <input id="setConcurrentJobs" type="number" min="1" max="4" value="2" />
+                </label>
+                <label class="field">
+                  <span>Snapshot Workers</span>
+                  <input id="setSnapWorkers" type="number" min="1" max="8" value="4" />
+                </label>
+              </div>
+              <button type="submit" class="btn btn-secondary">Save Global Settings</button>
+            </form>
+          </div>
+
+          <!-- Add/Edit NVR Form -->
+          <div class="nvr-form-panel">
+            <h3 id="nvrFormTitle">Add NVR Server</h3>
+            <form id="nvrForm" class="form-stack">
+              <input id="nvrId" type="hidden" />
+              <label class="field">
+                <span>NVR Name</span>
+                <input id="nvrName" type="text" placeholder="e.g. NVR-32 Main" required />
+              </label>
+              <div class="grid-2">
+                <label class="field">
+                  <span>IP Address / Host</span>
+                  <input id="nvrHost" type="text" placeholder="192.168.8.10" required />
+                </label>
+                <label class="field">
+                  <span>Channels</span>
+                  <input id="nvrChannels" type="number" min="1" max="128" value="32" required />
+                </label>
+              </div>
+              <div class="grid-3">
+                <label class="field">
+                  <span>HTTP Port</span>
+                  <input id="nvrHttpPort" type="number" min="1" max="65535" value="80" required />
+                </label>
+                <label class="field">
+                  <span>RTSP Port</span>
+                  <input id="nvrRtspPort" type="number" min="1" max="65535" value="554" required />
+                </label>
+                <label class="field">
+                  <span>Protocol</span>
+                  <select id="nvrHttps">
+                    <option value="false">HTTP</option>
+                    <option value="true">HTTPS</option>
+                  </select>
+                </label>
+              </div>
+              <div class="grid-2">
+                <label class="field">
+                  <span>Username</span>
+                  <input id="nvrUser" type="text" value="admin" required />
+                </label>
+                <label class="field">
+                  <span>Password</span>
+                  <input id="nvrPass" type="password" placeholder="Enter password" />
+                </label>
+              </div>
+              <div class="grid-2">
+                <label class="field">
+                  <span>Download Method</span>
+                  <select id="nvrMethod">
+                    <option value="auto">Auto (HTTP → RTSP)</option>
+                    <option value="http_loadfile">HTTP loadfile.cgi</option>
+                    <option value="http_mediafind">HTTP mediaFileFind</option>
+                    <option value="rtsp">RTSP Playback</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>Channel Index Base</span>
+                  <select id="nvrIndexBase">
+                    <option value="1">1-based (Standard)</option>
+                    <option value="0">0-based (Legacy)</option>
+                  </select>
+                </label>
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary grow">Save NVR</button>
+                <button type="button" id="btnResetNvrForm" class="btn btn-secondary">Clear</button>
+              </div>
+            </form>
+            <div id="probeOutput" class="probe-box hidden"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live Feed Modal -->
+  <div id="liveModal" class="modal-backdrop live-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="liveTitle">
+    <div id="liveWindow" class="live-window">
+      <div id="liveHeader" class="live-header" title="Double-click header to maximize / restore">
+        <div class="live-header-left">
+          <span id="liveStatusPill" class="live-pill connecting">
+            <span class="live-dot"></span>
+            <span id="liveStatusText">CONNECTING</span>
+          </span>
+          <span id="liveCamBadge" class="cam-badge static-badge">CH 01</span>
+          <span id="liveNvrBadge" class="nvr-mini-badge static-badge">NVR</span>
+          <h2 id="liveTitle" class="live-title">Camera 1</h2>
+        </div>
+        <div class="live-header-actions">
+          <div class="live-nav-group">
+            <button type="button" id="btnLivePrev" class="btn btn-secondary btn-sm" title="Previous camera (Left Arrow)">&lsaquo;</button>
+            <button type="button" id="btnLiveNext" class="btn btn-secondary btn-sm" title="Next camera (Right Arrow)">&rsaquo;</button>
+          </div>
+          <select id="liveStreamMode" class="live-mode-select" title="Live stream quality / mode">
+            <option value="sub">Sub Stream (Fast)</option>
+            <option value="main">Main Stream (HD)</option>
+            <option value="snapshot">Snapshot Loop</option>
+          </select>
+          <button type="button" id="btnLiveReload" class="btn btn-secondary btn-sm" title="Reconnect live stream">Reload</button>
+          <button type="button" id="btnLiveMaximize" class="btn btn-secondary btn-sm" title="Maximize / Restore window (M)">
+            <span id="liveMaxIcon">&#9744;</span>
+            <span id="liveMaxLabel">Maximize</span>
+          </button>
+          <button type="button" id="btnLiveFullscreen" class="btn btn-secondary btn-sm" title="Browser Fullscreen (F)">
+            <span id="liveFsLabel">Fullscreen</span>
+          </button>
+          <button type="button" id="btnCloseLiveModal" class="icon-btn live-close-btn" title="Close (Esc)">&times;</button>
+        </div>
+      </div>
+
+      <div id="liveStage" class="live-stage" title="Double-click video to maximize / restore">
+        <img id="liveStreamImg" class="live-stream-img is-loading" alt="Live camera feed" />
+        <div id="liveLoading" class="live-overlay-state">
+          <div class="live-spinner"></div>
+          <div id="liveLoadingText">Connecting to live stream...</div>
+        </div>
+        <div id="liveError" class="live-overlay-state hidden">
+          <div class="live-error-title">Live Feed Unavailable</div>
+          <div id="liveErrorDetail" class="live-error-detail">Could not connect to camera stream.</div>
+          <div class="live-error-actions">
+            <button type="button" id="btnLiveRetry" class="btn btn-primary btn-sm">Retry Stream</button>
+            <button type="button" id="btnLiveFallbackSnap" class="btn btn-secondary btn-sm">Try Snapshot Loop</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="live-footer">
+        <span class="muted">Double-click video or press <strong>M</strong> to maximize &middot; <strong>F</strong> for fullscreen &middot; <strong>&larr;/&rarr;</strong> switch camera &middot; <strong>Esc</strong> to close</span>
+        <span id="liveMetaInfo" class="muted"></span>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script src="/static/app.js?v=4"></script>
+</body>
+</html>

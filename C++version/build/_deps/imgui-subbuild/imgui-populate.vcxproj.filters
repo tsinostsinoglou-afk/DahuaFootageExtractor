@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="C:\Coding\Footage_Extraction_Automated\c++version\build\_deps\imgui-subbuild\CMakeFiles\1b323156eaf684d8173fde3362430850\imgui-populate-mkdir.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Coding\Footage_Extraction_Automated\c++version\build\_deps\imgui-subbuild\CMakeFiles\1b323156eaf684d8173fde3362430850\imgui-populate-download.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Coding\Footage_Extraction_Automated\c++version\build\_deps\imgui-subbuild\CMakeFiles\1b323156eaf684d8173fde3362430850\imgui-populate-update.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Coding\Footage_Extraction_Automated\c++version\build\_deps\imgui-subbuild\CMakeFiles\1b323156eaf684d8173fde3362430850\imgui-populate-patch.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Coding\Footage_Extraction_Automated\c++version\build\_deps\imgui-subbuild\CMakeFiles\1b323156eaf684d8173fde3362430850\imgui-populate-configure.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Coding\Footage_Extraction_Automated\c++version\build\_deps\imgui-subbuild\CMakeFiles\1b323156eaf684d8173fde3362430850\imgui-populate-build.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Coding\Footage_Extraction_Automated\c++version\build\_deps\imgui-subbuild\CMakeFiles\1b323156eaf684d8173fde3362430850\imgui-populate-install.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Coding\Footage_Extraction_Automated\c++version\build\_deps\imgui-subbuild\CMakeFiles\1b323156eaf684d8173fde3362430850\imgui-populate-test.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Coding\Footage_Extraction_Automated\c++version\build\_deps\imgui-subbuild\CMakeFiles\6b7a96c103ac18815eadc4d369fe0d21\imgui-populate-complete.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Coding\Footage_Extraction_Automated\c++version\build\_deps\imgui-subbuild\CMakeFiles\355a686f921e99b61574c75a909b8d54\imgui-populate.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Coding\Footage_Extraction_Automated\c++version\build\_deps\imgui-subbuild\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="C:\Coding\Footage_Extraction_Automated\c++version\build\_deps\imgui-subbuild\CMakeFiles\imgui-populate" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{64017E4C-3702-36A8-AB26-FECBF40E41C2}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

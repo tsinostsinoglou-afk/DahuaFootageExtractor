@@ -1,0 +1,4 @@
+C:/Coding/Footage_Extraction_Automated/c++version/build/CMakeFiles/DahuaFootageExtractor.dir
+C:/Coding/Footage_Extraction_Automated/c++version/build/CMakeFiles/ALL_BUILD.dir
+C:/Coding/Footage_Extraction_Automated/c++version/build/CMakeFiles/ZERO_CHECK.dir
+C:/Coding/Footage_Extraction_Automated/c++version/build/_deps/nlohmann_json-build/CMakeFiles/ALL_BUILD.dir

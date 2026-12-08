@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="C:\Coding\Footage_Extraction_Automated\c++version\build\_deps\nlohmann_json-subbuild\CMakeFiles\508cf0eefed81c931461e6c1cdf3b458\generate.stamp.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{D8518EF7-C92E-3222-B055-413AF7DCCDA1}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

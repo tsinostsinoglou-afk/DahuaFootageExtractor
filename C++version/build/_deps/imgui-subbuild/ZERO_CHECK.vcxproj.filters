@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="C:\Coding\Footage_Extraction_Automated\c++version\build\_deps\imgui-subbuild\CMakeFiles\355a686f921e99b61574c75a909b8d54\generate.stamp.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{64017E4C-3702-36A8-AB26-FECBF40E41C2}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

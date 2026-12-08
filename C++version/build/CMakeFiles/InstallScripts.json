@@ -1,0 +1,8 @@
+{
+	"InstallScripts" : 
+	[
+		"C:/Coding/Footage_Extraction_Automated/c++version/build/cmake_install.cmake",
+		"C:/Coding/Footage_Extraction_Automated/c++version/build/_deps/nlohmann_json-build/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

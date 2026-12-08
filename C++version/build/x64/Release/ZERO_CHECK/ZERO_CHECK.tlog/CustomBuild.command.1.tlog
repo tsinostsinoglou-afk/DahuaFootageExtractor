@@ -1,0 +1,10 @@
+^C:\CODING\FOOTAGE_EXTRACTION_AUTOMATED\C++VERSION\BUILD\CMAKEFILES\B9543E6D2EB31B22E010C362223A053E\GENERATE.STAMP.RULE
+setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SC:/Coding/Footage_Extraction_Automated/c++version -BC:/Coding/Footage_Extraction_Automated/c++version/build --check-stamp-list CMakeFiles/generate.stamp.list --vs-solution-file C:/Coding/Footage_Extraction_Automated/c++version/build/DahuaFootageExtractor.sln
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd

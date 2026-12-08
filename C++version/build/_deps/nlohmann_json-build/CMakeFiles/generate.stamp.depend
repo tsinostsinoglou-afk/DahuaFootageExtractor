@@ -1,0 +1,10 @@
+# CMake generation dependency list for this directory.
+C:/Coding/Footage_Extraction_Automated/c++version/build/_deps/nlohmann_json-src/CMakeLists.txt
+C:/Coding/Footage_Extraction_Automated/c++version/build/_deps/nlohmann_json-src/cmake/config.cmake.in
+C:/Coding/Footage_Extraction_Automated/c++version/build/_deps/nlohmann_json-src/cmake/nlohmann_jsonConfigVersion.cmake.in
+C:/Coding/Footage_Extraction_Automated/c++version/build/_deps/nlohmann_json-src/cmake/pkg-config.pc.in
+C:/Program Files/CMake/share/cmake-4.0/Modules/CMakePackageConfigHelpers.cmake
+C:/Program Files/CMake/share/cmake-4.0/Modules/ExternalProject.cmake
+C:/Program Files/CMake/share/cmake-4.0/Modules/ExternalProject/shared_internal_commands.cmake
+C:/Program Files/CMake/share/cmake-4.0/Modules/GNUInstallDirs.cmake
+C:/Program Files/CMake/share/cmake-4.0/Modules/WriteBasicConfigVersionFile.cmake

@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="C:\Coding\Footage_Extraction_Automated\c++version\build\_deps\stb-subbuild\CMakeFiles\38380facc2a094cbb76b86c25d60db95\stb-populate-mkdir.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Coding\Footage_Extraction_Automated\c++version\build\_deps\stb-subbuild\CMakeFiles\38380facc2a094cbb76b86c25d60db95\stb-populate-download.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Coding\Footage_Extraction_Automated\c++version\build\_deps\stb-subbuild\CMakeFiles\38380facc2a094cbb76b86c25d60db95\stb-populate-update.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Coding\Footage_Extraction_Automated\c++version\build\_deps\stb-subbuild\CMakeFiles\38380facc2a094cbb76b86c25d60db95\stb-populate-patch.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Coding\Footage_Extraction_Automated\c++version\build\_deps\stb-subbuild\CMakeFiles\38380facc2a094cbb76b86c25d60db95\stb-populate-configure.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Coding\Footage_Extraction_Automated\c++version\build\_deps\stb-subbuild\CMakeFiles\38380facc2a094cbb76b86c25d60db95\stb-populate-build.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Coding\Footage_Extraction_Automated\c++version\build\_deps\stb-subbuild\CMakeFiles\38380facc2a094cbb76b86c25d60db95\stb-populate-install.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Coding\Footage_Extraction_Automated\c++version\build\_deps\stb-subbuild\CMakeFiles\38380facc2a094cbb76b86c25d60db95\stb-populate-test.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Coding\Footage_Extraction_Automated\c++version\build\_deps\stb-subbuild\CMakeFiles\ad02bf7f3a1e71fe705d531945238ba7\stb-populate-complete.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Coding\Footage_Extraction_Automated\c++version\build\_deps\stb-subbuild\CMakeFiles\7527a61cb6bd44c17b43ae3bc417d272\stb-populate.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Coding\Footage_Extraction_Automated\c++version\build\_deps\stb-subbuild\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="C:\Coding\Footage_Extraction_Automated\c++version\build\_deps\stb-subbuild\CMakeFiles\stb-populate" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{9200C143-5F14-3492-B571-B6A69CE317EC}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

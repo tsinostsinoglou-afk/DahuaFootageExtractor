@@ -1,0 +1,3 @@
+C:/Coding/Footage_Extraction_Automated/c++version/build/_deps/stb-subbuild/CMakeFiles/stb-populate.dir
+C:/Coding/Footage_Extraction_Automated/c++version/build/_deps/stb-subbuild/CMakeFiles/ALL_BUILD.dir
+C:/Coding/Footage_Extraction_Automated/c++version/build/_deps/stb-subbuild/CMakeFiles/ZERO_CHECK.dir

@@ -1,0 +1,10 @@
+^C:\CODING\FOOTAGE_EXTRACTION_AUTOMATED\C++VERSION\BUILD\_DEPS\IMGUI-SUBBUILD\CMAKEFILES\355A686F921E99B61574C75A909B8D54\GENERATE.STAMP.RULE
+setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SC:/Coding/Footage_Extraction_Automated/c++version/build/_deps/imgui-subbuild -BC:/Coding/Footage_Extraction_Automated/c++version/build/_deps/imgui-subbuild --check-stamp-list CMakeFiles/generate.stamp.list --vs-solution-file C:/Coding/Footage_Extraction_Automated/c++version/build/_deps/imgui-subbuild/imgui-populate.sln
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
